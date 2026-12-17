@@ -27,7 +27,7 @@ export default async function BillingPage() {
     <>
       <PageHeader title="Subscription" />
 
-      <section className="rounded-xl border border-rule bg-surface p-5 shadow-xs sm:p-6">
+      <section className="billing-plan rounded-xl border border-rule bg-surface p-5 shadow-xs sm:p-6">
         <div className="flex items-start gap-3">
           <span
             aria-hidden
@@ -71,7 +71,7 @@ export default async function BillingPage() {
           ) : configured ? (
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <p className="flex items-baseline gap-1.5">
-                <span className="tnum text-[30px] leading-none font-semibold tracking-[-0.03em] text-ink">
+                <span className="tnum text-[42px] leading-none font-medium tracking-[-0.03em] text-ink">
                   $6.99
                 </span>
                 <span className="text-[14px] text-ink-soft">/month</span>

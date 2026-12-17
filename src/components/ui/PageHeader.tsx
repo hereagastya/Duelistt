@@ -13,7 +13,7 @@ export function PageHeader({
   description?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-9 pb-5">
+    <div className="workspace-heading flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
       <div className="min-w-0">
         <h1 className="flex items-baseline gap-2.5 text-[24px] leading-tight font-semibold tracking-[-0.03em] text-ink">
           {title}

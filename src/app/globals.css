@@ -1,64 +1,31 @@
 @import "tailwindcss";
 
-/*
-  Duelistt runs one world at two times of day.
-
-  Night is the default and the house style: the warm near-black the landing page
-  is built on, carried straight into the app so signing up does not feel like
-  walking into a different product. Day is the same structure in paper and ink,
-  for anyone who wants it.
-
-  The tokens in @theme are the DAY values -- they are what Tailwind compiles the
-  utilities from. Night is applied by re-declaring the same custom properties
-  below, so every `bg-surface` and `text-ink-soft` already in the app follows the
-  theme without a single `dark:` variant anywhere in the markup.
-
-  Amber never changes meaning: a fill carrying dark text, in both themes.
-*/
-
 @theme {
-  /* --- App surfaces ------------------------------------------------------ */
-  --color-paper: oklch(98.8% 0.003 80); /* page ground */
-  --color-surface: oklch(100% 0 0); /* raised: inputs, modals, panels */
-  --color-paper-sunk: oklch(97% 0.004 80); /* hover, inset rows */
-  --color-rule: oklch(93.5% 0.004 80); /* hairlines between rows */
-  --color-rule-strong: oklch(89.5% 0.005 80); /* control borders */
-
-  /* --- Ink --------------------------------------------------------------- */
-  --color-ink: oklch(25% 0.008 60);
-  --color-ink-soft: oklch(52% 0.009 60);
-  --color-ink-faint: oklch(67% 0.01 65);
-
-  /* --- Brand amber ------------------------------------------------------- */
-  --color-accent: oklch(79% 0.145 70); /* fills; always carries ink text */
-  --color-accent-hover: oklch(74% 0.152 67);
-  --color-accent-on: oklch(
-    21% 0.02 60
-  ); /* text ON an amber fill -- never themed */
-  --color-accent-ink: oklch(47% 0.115 58); /* accent text and links on white */
-  --color-accent-wash: oklch(96.5% 0.035 80); /* selected chips, notices */
-  --color-accent-line: oklch(87% 0.085 74); /* accent borders */
-
-  /* --- Semantic ---------------------------------------------------------- */
-  --color-late: oklch(55% 0.17 28);
-  --color-settled: oklch(52% 0.11 155);
-
+  --color-paper: #edf6ff;
+  --color-surface: #fff;
+  --color-paper-sunk: #eff5fc;
+  --color-rule: #dbe6f2;
+  --color-rule-strong: #bdcfe2;
+  --color-ink: #102744;
+  --color-ink-soft: #405875;
+  --color-ink-faint: #536b87;
+  --color-accent: #1956cc;
+  --color-accent-hover: #123e96;
+  --color-accent-on: #fff;
+  --color-accent-ink: #154fae;
+  --color-accent-wash: #e4efff;
+  --color-accent-line: #aac9ef;
+  --color-late: #b13a28;
+  --color-settled: #137054;
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-plex-serif), ui-serif, Georgia, serif;
-
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-
-  /* Soft, warm-tinted elevation. Nothing here is a hard grey box. */
-  --shadow-xs: 0 1px 2px oklch(25% 0.008 60 / 0.06);
-  --shadow-sm:
-    0 1px 2px oklch(25% 0.008 60 / 0.05),
-    0 2px 6px -2px oklch(25% 0.008 60 / 0.06);
-  --shadow-md:
-    0 2px 4px -2px oklch(25% 0.008 60 / 0.05),
-    0 10px 24px -8px oklch(25% 0.008 60 / 0.12);
-  --shadow-lg: 0 32px 64px -28px oklch(25% 0.008 60 / 0.28);
+  --font-serif: var(--font-plex-serif), Georgia, serif;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 2px 4px #15395e08;
+  --shadow-sm: 0 3px 10px #15395e0c;
+  --shadow-md: 0 8px 28px #15395e15;
+  --shadow-lg: 0 24px 70px -16px #0d2e5350;
 
   /* --- Landing palette: the night version of the same world -------------- */
   --color-night: oklch(16% 0.012 60);
@@ -73,73 +40,40 @@
   --color-ember-deep: oklch(70% 0.15 62);
 }
 
-/*
-  Night: the app wearing the landing page's palette. Surfaces climb in lightness
-  as they rise (ground -> raised -> hover), rules are white at low alpha rather
-  than a grey that would go muddy over a warm ground, and the shadows go nearly
-  black -- a soft grey shadow on a dark surface reads as fog, not as height.
-*/
-:root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --color-paper: oklch(16% 0.012 60);
-  --color-surface: oklch(20.5% 0.012 60);
-  --color-paper-sunk: oklch(24% 0.014 60);
-  --color-rule: oklch(100% 0 0 / 0.08);
-  --color-rule-strong: oklch(100% 0 0 / 0.15);
-
-  --color-ink: oklch(95% 0.008 85);
-  --color-ink-soft: oklch(78% 0.012 70);
-  --color-ink-faint: oklch(63% 0.014 70);
-
-  --color-accent: oklch(78% 0.145 68);
-  --color-accent-hover: oklch(72% 0.15 64);
-  --color-accent-ink: oklch(82% 0.13 72);
-  --color-accent-wash: oklch(78% 0.145 68 / 0.13);
-  --color-accent-line: oklch(78% 0.145 68 / 0.32);
-
-  --color-late: oklch(70% 0.16 32);
-  --color-settled: oklch(72% 0.12 158);
-
-  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 6px -2px rgb(0 0 0 / 0.5);
-  --shadow-md:
-    0 2px 4px -2px rgb(0 0 0 / 0.5), 0 12px 28px -10px rgb(0 0 0 / 0.7);
-  --shadow-lg: 0 34px 70px -30px rgb(0 0 0 / 0.9);
+:root {
+  color-scheme: light;
+  --glass: rgb(251 253 255 / .82);
+  --glass-edge: #ffffffed;
+  --glow: inset 0 1px 0 #fff, 0 16px 55px -22px #20477645;
+  --horizon: linear-gradient(#d3ebff66, #f3f9ff30 55%, #e5f2ff16);
 }
 
-/* Day: the paper-and-ink values the utilities were compiled from. */
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --color-paper: oklch(98.8% 0.003 80);
-  --color-surface: oklch(100% 0 0);
-  --color-paper-sunk: oklch(97% 0.004 80);
-  --color-rule: oklch(93.5% 0.004 80);
-  --color-rule-strong: oklch(89.5% 0.005 80);
-
-  --color-ink: oklch(25% 0.008 60);
-  --color-ink-soft: oklch(52% 0.009 60);
-  --color-ink-faint: oklch(67% 0.01 65);
-
-  --color-accent: oklch(79% 0.145 70);
-  --color-accent-hover: oklch(74% 0.152 67);
-  --color-accent-ink: oklch(47% 0.115 58);
-  --color-accent-wash: oklch(96.5% 0.035 80);
-  --color-accent-line: oklch(87% 0.085 74);
-
-  --color-late: oklch(55% 0.17 28);
-  --color-settled: oklch(52% 0.11 155);
-
-  --shadow-xs: 0 1px 2px oklch(25% 0.008 60 / 0.06);
-  --shadow-sm:
-    0 1px 2px oklch(25% 0.008 60 / 0.05),
-    0 2px 6px -2px oklch(25% 0.008 60 / 0.06);
-  --shadow-md:
-    0 2px 4px -2px oklch(25% 0.008 60 / 0.05),
-    0 10px 24px -8px oklch(25% 0.008 60 / 0.12);
-  --shadow-lg: 0 32px 64px -28px oklch(25% 0.008 60 / 0.28);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0b1b32;
+  --color-surface: #162c47;
+  --color-paper-sunk: #203b5a;
+  --color-rule: #304864;
+  --color-rule-strong: #4b6583;
+  --color-ink: #f2f7ff;
+  --color-ink-soft: #c6d7ea;
+  --color-ink-faint: #a5bbd5;
+  --color-accent: #99c6ff;
+  --color-accent-hover: #bfddff;
+  --color-accent-on: #0b254c;
+  --color-accent-ink: #abd1ff;
+  --color-accent-wash: #203f66;
+  --color-accent-line: #456e9e;
+  --color-late: #ffab98;
+  --color-settled: #87e0be;
+  --shadow-xs: 0 2px 4px #030e201f;
+  --shadow-sm: 0 4px 12px #030e2030;
+  --shadow-md: 0 12px 32px #030e203a;
+  --shadow-lg: 0 24px 70px -16px #020b1dd9;
+  --glass: rgb(12 31 56 / .86);
+  --glass-edge: #b7daff38;
+  --glow: inset 0 1px 0 #ffffff0c, 0 20px 58px -20px #020b1d88;
+  --horizon: linear-gradient(#06142ef7, #0f315bcf 52%, #051b3b94);
 }
 
 @layer base {
@@ -171,16 +105,7 @@
     caret-color: var(--color-accent-ink);
   }
 
-  /* In night the wash is translucent amber, which cannot carry a selection. */
-  ::selection {
-    background: var(--color-accent);
-    color: oklch(20% 0.02 60);
-  }
-
-  :root[data-theme="light"] ::selection {
-    background: var(--color-accent-wash);
-    color: var(--color-ink);
-  }
+  ::selection { background: var(--color-accent); color: var(--color-accent-on); }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -188,31 +113,6 @@
     border-radius: 3px;
   }
 
-  /*
-    The app's ground. In night it takes the landing page's warm lift from the
-    top so the two halves of the product are lit the same way; in day it stays
-    flat paper, because a gradient on near-white is just a smudge.
-  */
-  .app-ground {
-    background-color: var(--color-paper);
-    background-image: radial-gradient(
-      120% 60% at 50% -8%,
-      oklch(22% 0.016 62) 0%,
-      oklch(16% 0.012 60) 58%
-    );
-    background-attachment: fixed;
-  }
-
-  :root[data-theme="light"] .app-ground {
-    background-image: none;
-  }
-
-  /*
-    A row you can act on should answer the pointer before you click it: the
-    ground lifts, a warm rail appears down the left edge, and the row travels a
-    single pixel. Pressing it puts the pixel back, which is what makes it feel
-    like a physical control rather than a link with a background.
-  */
   .row-live {
     position: relative;
     transition:
@@ -701,4 +601,189 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Shared mountain backdrop and translucent surfaces for account screens. */
+.app-ground {
+  isolation: isolate;
+  position: relative;
+  min-height: 100dvh;
+  padding-bottom: clamp(48px, 12vh, 130px);
+}
+.app-ground::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--horizon), url(/morning.webp) center bottom / 100% 100% no-repeat, var(--color-paper);
+  pointer-events: none;
+}
+.app-nav, .workspace, .auth-panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glow);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
+}
+.app-nav {
+  border-width: 0 0 1px;
+  box-shadow: 0 4px 24px #15395e08;
+}
+.app-nav nav > a:first-child { font-size: 20px; letter-spacing: -.045em; }
+.app-nav nav a { border-radius: 999px; padding: 9px 15px; }
+.app-nav nav > a:first-child { padding: 0; margin-right: 22px; }
+.app-nav [aria-current] {
+  color: var(--color-accent-ink);
+  background: var(--color-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--color-accent-line);
+}
+.app-ground button:enabled { cursor: pointer; }
+.app-ground :is(button,a).bg-accent:not(:disabled) {
+  box-shadow: inset 0 1px 1px #ffffff38, 0 4px 12px #113e8621;
+}
+.app-ground :is(button,a).bg-accent:hover:not(:disabled) { translate: 0 -1px; }
+.workspace {
+  width: min(92%, 840px);
+  margin: clamp(28px, 6vh, 74px) auto 0;
+  border-radius: 28px;
+  padding: 0 clamp(20px, 4vw, 42px) clamp(24px, 4vw, 42px);
+}
+.workspace-heading { padding: 32px 0 24px; }
+.workspace h1, .auth-form h1, .auth-intro p, .billing-plan .tnum.text-ink {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.048em;
+  overflow-wrap: anywhere;
+}
+.workspace-heading h1 { align-items: center; }
+.workspace-heading h1 span {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-ink);
+  font: 500 14px/1 var(--font-sans);
+  letter-spacing: 0;
+  padding: 7px 11px;
+  border-radius: 30px;
+}
+.workspace h2 { font-size: 18px; font-weight: 600; }
+.workspace :is(dd, code) { overflow-wrap: anywhere; }
+.workspace section, .workspace fieldset.bg-surface, .workspace > .bg-surface, .workspace > ul, .workspace > ol, .workspace > form.bg-surface {
+  border: 1px solid var(--color-rule);
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.workspace > ul, .workspace > ol { margin-inline: 0; padding: 6px 14px; }
+.workspace > ul > li + li { border-top: 1px solid var(--color-rule); }
+.workspace .row-live { padding-block: 16px; }
+.workspace .row-live .size-9 {
+  color: var(--color-accent-ink);
+  background: var(--color-accent-wash);
+  border-radius: 50%;
+}
+.workspace .row-live [data-channel=call] { color: #14755f; background: #def4e8; }
+.workspace .row-live [data-channel=linkedin] { color: #086da9; background: #def2fc; }
+.workspace .row-live [data-channel=dm] { color: #7850ad; background: #efe7fe; }
+:root[data-theme="dark"] .row-live [data-channel=call] { color: #92eaca; background: #184641; }
+:root[data-theme="dark"] .row-live [data-channel=linkedin] { color: #98dbff; background: #164461; }
+:root[data-theme="dark"] .row-live [data-channel=dm] { color: #d4bbff; background: #413267; }
+.workspace > .bg-surface.text-center > p:first-of-type {
+  font: 400 27px/1.2 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.workspace > .bg-surface.text-center:not(:has(svg))::before {
+  content: "";
+  display: block;
+  margin: 0 auto 22px;
+  width: 92px;
+  height: 66px;
+  border-radius: 10px;
+  border: 4px solid white;
+  background: url(/morning.webp) center bottom / cover;
+  box-shadow: 0 4px 14px #16375924, 5px 5px 0 var(--color-accent-wash);
+  transform: rotate(-5deg);
+}
+.workspace dialog {
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+}
+.workspace dialog::backdrop { backdrop-filter: blur(7px); background: #05193373; }
+.workspace .billing-plan {
+  padding: clamp(22px, 4vw, 36px);
+  background: linear-gradient(120deg, var(--color-surface) 45%, var(--color-accent-wash));
+}
+.billing-plan::before {
+  display: block;
+  content: "";
+  width: 44px;
+  height: 44px;
+  margin-bottom: 22px;
+  background: url(/duelistt.svg) center / contain no-repeat;
+}
+.auth-view { display: grid; align-items: center; padding: 44px 0; }
+.auth-grid {
+  width: min(87%, 1080px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(380px, 440px);
+  align-items: center;
+  gap: 5%;
+}
+.auth-intro { padding-bottom: 14vh; }
+.auth-intro p {
+  font-size: clamp(62px, 6vw, 86px);
+  margin-top: 44px;
+  line-height: 1;
+}
+.auth-intro em { color: var(--color-accent-ink); }
+.auth-panel { border-radius: 26px; padding: clamp(24px, 3vw, 40px); }
+.auth-form h1 { font-size: clamp(34px, 3vw, 42px); }
+.auth-form button { min-height: 46px; border-radius: 99px; }
+.auth-form input { height: 46px; }
+@media (prefers-reduced-motion: no-preference) {
+  .auth-panel, .workspace-heading, .workspace dialog[open] { animation: settle .45s cubic-bezier(.2,.8,.2,1); }
+  .app-ground :is(button,a).bg-accent { transition: translate .18s, background-color .2s; }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(9px); } }
+@media (max-width: 900px) {
+  .auth-grid { display: block; width: min(92%, 440px); }
+  .auth-intro { padding: 0 0 24px; text-align: center; }
+  .auth-intro p { display: none; }
+  .app-ground::before { background-size: 100% 100%, auto 100%; }
+}
+@media (max-width: 700px) {
+  .app-nav nav > a:first-child { margin-right: 5px; }
+  .app-nav nav a { padding: 8px; font-size: 13px; }
+  .app-nav > div { gap: 3px; padding-inline: 10px; }
+  .workspace { width: calc(100% - 24px); border-radius: 21px; padding: 0 15px 20px; margin-top: 20px; }
+  .workspace-heading { padding: 24px 0 18px; }
+  .workspace > ul { padding-inline: 6px; }
+  .workspace .row-live { gap: 8px; padding-inline: 8px; }
+  .workspace div.row-live {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+    justify-items: end;
+    padding-block: 12px;
+  }
+  .workspace div.row-live > button { grid-row: span 2; width: 100%; gap: 8px; }
+  .workspace div.row-live > a { color: var(--color-accent-ink); font-weight: 500; }
+  .workspace .billing-plan .flex { flex-wrap: wrap; }
+  .workspace .billing-plan > div:first-child { flex-wrap: nowrap; }
+  .workspace fieldset { min-width: 0; }
+  .workspace .row-live .size-9 { width: 30px; height: 30px; }
+  .workspace > ol { padding-inline: 9px; }
+  .app-ground :is(input, select, textarea) { font-size: 16px; min-width: 0; }
+  .auth-view { padding-block: 26px; }
+}
+@media (max-width: 375px) {
+  .app-nav nav a { padding-inline: 5px; font-size: 12px; }
+  .app-nav nav img { max-width: 25px; }
+  .app-nav .size-9 { width: 30px; }
+  .workspace .row-live .size-9 { width: 25px; height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-ground :is(button,a).bg-accent:hover:not(:disabled) { translate: none; }
 }

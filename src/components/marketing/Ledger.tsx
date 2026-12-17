@@ -27,8 +27,8 @@ export function Ledger({ entries }: { entries: Entry[] }) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (instant) {
-      setShown(entries.length);
-      return;
+      const frame = requestAnimationFrame(() => setShown(entries.length));
+      return () => cancelAnimationFrame(frame);
     }
 
     const timers: number[] = [];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * Fade and a short rise as a section enters the viewport. Fires once, never
@@ -17,14 +17,13 @@ export function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
     if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
+      el.dataset.shown = "true";
       return;
     }
 
@@ -32,7 +31,7 @@ export function Reveal({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
+          el.dataset.shown = "true";
           observer.disconnect();
         }
       },
@@ -46,7 +45,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      data-shown={shown}
+      data-shown="false"
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={`reveal ${className}`}
     >

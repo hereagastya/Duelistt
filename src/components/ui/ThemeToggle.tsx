@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 
@@ -11,20 +11,21 @@ const KEY = "duelistt-theme";
   pressing it, not what you are currently in -- a switch labelled with its own
   current state is the oldest trap in this widget.
 */
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
 
-  // ThemeScript has already set the attribute; read it rather than guess, so
-  // the button agrees with the page on the very first render after hydration.
-  useEffect(() => {
-    setTheme(
-      document.documentElement.dataset.theme === "light" ? "light" : "dark",
-    );
-  }, []);
+export function ThemeToggle() {
+  const theme = useSyncExternalStore<Theme>(
+    subscribe,
+    () => document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+    () => "light",
+  );
 
   function toggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem(KEY, next);

@@ -123,7 +123,7 @@ export default async function ProspectsPage({
                   href={`/prospects/${p.id}`}
                   className="row-live group -mx-3 flex items-center gap-3 rounded-lg px-3 py-3"
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-paper-sunk text-ink-faint ring-1 ring-rule transition-[background-color,color,box-shadow] duration-150 group-hover:bg-accent-wash group-hover:text-accent-ink group-hover:ring-accent-line">
+                  <span data-channel={p.channel} className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-paper-sunk text-ink-faint ring-1 ring-rule transition-[background-color,color,box-shadow] duration-150 group-hover:bg-accent-wash group-hover:text-accent-ink group-hover:ring-accent-line">
                     <ChannelIcon channel={p.channel} />
                   </span>
 

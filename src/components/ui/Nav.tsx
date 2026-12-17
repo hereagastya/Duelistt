@@ -19,14 +19,14 @@ export function Nav({ email }: { email: string }) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-[48rem] flex-nowrap items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+    <header className="app-nav sticky top-0 z-30">
+      <div className="mx-auto flex w-full max-w-[64rem] flex-nowrap items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
         <nav className="flex min-w-0 items-center gap-0.5 sm:gap-1">
           <Link
             href="/today"
             className="press mr-1.5 flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-[-0.025em] text-ink sm:mr-3"
           >
-            <Logo size={24} />
+            <Logo size={31} />
             <span className="hidden sm:inline">Duelistt</span>
           </Link>
 
@@ -45,12 +45,6 @@ export function Nav({ email }: { email: string }) {
               >
                 <span className="sm:hidden">{short}</span>
                 <span className="hidden sm:inline">{label}</span>
-                {active && (
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-2 -bottom-[13px] h-[2px] rounded-full bg-accent sm:inset-x-2.5"
-                  />
-                )}
               </Link>
             );
           })}

@@ -7,7 +7,7 @@ import type {
 
 /*
   Controls sit on the raised surface with a hairline and a soft focus ring in
-  the brand amber, rather than a hard browser outline. Every colour here is a
+  the brand blue, rather than a hard browser outline. Every colour here is a
   theme token, so the same control reads correctly in night and in day; the
   drawn chevron is a mid grey on purpose, legible against either ground.
 */
@@ -18,7 +18,7 @@ const CONTROL =
   "focus:border-accent-line focus:ring-[3px] focus:ring-accent/30 focus:outline-none " +
   "disabled:bg-paper-sunk disabled:text-ink-faint disabled:shadow-none";
 
-const CONTROL_SIZE = "h-9 px-3 text-[14px]";
+const CONTROL_SIZE = "h-11 px-3.5 text-[14px]";
 
 export function Label({
   htmlFor,
@@ -52,7 +52,7 @@ export function Input({
 // appearance-none removes the platform arrow, so we draw one; without it the
 // select is indistinguishable from a text input.
 const CHEVRON =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a3a09b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6.5 4 3.5 4-3.5'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237892af' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6.5 4 3.5 4-3.5'/%3E%3C/svg%3E\")";
 
 export function Select({
   className = "",

@@ -23,8 +23,8 @@ export function StrikeList({ items }: { items: string[] }) {
     if (!node) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStruck(items.length);
-      return;
+      const frame = requestAnimationFrame(() => setStruck(items.length));
+      return () => cancelAnimationFrame(frame);
     }
 
     const timers: number[] = [];

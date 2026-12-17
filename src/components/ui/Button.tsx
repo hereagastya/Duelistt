@@ -3,11 +3,6 @@ import type { ButtonHTMLAttributes } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "md" | "sm";
 
-/*
-  Primary is an amber fill carrying `accent-on` -- a dark ink that does NOT
-  follow the theme, because the fill does not either. Using `ink` here would
-  turn the label near-white on amber the moment night is the default.
-*/
 const VARIANTS: Record<Variant, string> = {
   primary:
     "bg-accent text-accent-on shadow-xs hover:bg-accent-hover active:bg-accent-hover disabled:bg-rule-strong disabled:text-ink-faint disabled:shadow-none",
@@ -19,12 +14,12 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  md: "h-9 px-3.5 text-[14px]",
-  sm: "h-8 px-3 text-[13px]",
+  md: "min-h-10 px-5 text-[14px]",
+  sm: "min-h-9 px-4 text-[13px]",
 };
 
 const BASE =
-  "press inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap";
+  "press inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap";
 
 /** The same styling for anchors, so a link that acts as a button looks like one. */
 export function buttonClasses(variant: Variant = "primary", size: Size = "md") {

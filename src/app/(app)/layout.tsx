@@ -15,7 +15,7 @@ export default async function AppLayout({
     <div className="app-ground min-h-dvh">
       <Nav email={email} />
       <TrialNotice access={access} />
-      <main className="mx-auto w-full max-w-[48rem] px-6 pb-28">
+      <main className="workspace">
         {children}
       </main>
     </div>

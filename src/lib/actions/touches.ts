@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireProfile } from "@/lib/actions/profile";
 import { checkAccess } from "@/lib/billing/gate";
 import { createClient } from "@/lib/supabase/server";
-import { addDays, todayIn } from "@/lib/date";
+import { todayIn } from "@/lib/date";
 import {
   CHANNELS,
   TOUCH_OUTCOMES,

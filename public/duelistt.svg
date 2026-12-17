@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+  <title>Duelistt</title>
+  <defs>
+    <linearGradient id="sky" x2="0.35" y2="1">
+      <stop stop-color="#377ff3"/>
+      <stop offset="1" stop-color="#1043b2"/>
+    </linearGradient>
+    <clipPath id="letter">
+      <path d="M5 12Q5 3 14 3H46C112 3 112 97 46 97H14Q5 97 5 88Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#letter)">
+    <path fill="url(#sky)" d="M0 0H100V100H0Z"/>
+    <circle fill="#fffdf3" cx="31" cy="29" r="10"/>
+    <path fill="#99d1ff" d="M0 61 26 43 39 55 70 24 99 55V100H0Z"/>
+    <path fill="#0d337e" d="M0 65 37 82 70 24 101 58V100H0Z"/>
+    <path fill="#fffef9" d="M0 49 36 63 70 24 58 55 65 51 37 88 0 61Z"/>
+  </g>
+</svg>

@@ -50,9 +50,25 @@ export function LogTouchModal({
   const [state, formAction, pending] = useActionState(logTouch, INITIAL);
   const [channel, setChannel] = useState<Channel>(prospect.channel);
   const [disposition, setDisposition] = useState("schedule");
-  const [followUpDate, setFollowUpDate] = useState(today);
-
   const presets = followUpPresets(timezone, defaultInterval);
+  const preferred = presets.find((p) => p.days === defaultInterval) ?? presets[0];
+  const initialDate = preferred?.date ?? today;
+  const [followUpDate, setFollowUpDate] = useState(initialDate);
+
+  // Reset the controlled fields before paint without remounting the native
+  // dialog or disturbing the form action while a save is pending.
+  const context = open
+    ? [prospect.id, prospect.channel, timezone, defaultInterval, today].join(":")
+    : null;
+  const [previousContext, setPreviousContext] = useState(context);
+  if (context !== previousContext) {
+    setPreviousContext(context);
+    if (open) {
+      setChannel(prospect.channel);
+      setDisposition("schedule");
+      setFollowUpDate(initialDate);
+    }
+  }
 
   // Native <dialog> gives focus trapping, Esc-to-close, and an inert
   // background for free. Reimplementing those in React gets them wrong.
@@ -62,16 +78,6 @@ export function LogTouchModal({
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
-
-  // Reset on each open so a previous prospect never bleeds into the next one.
-  useEffect(() => {
-    if (!open) return;
-    setChannel(prospect.channel);
-    setDisposition("schedule");
-    const fresh = followUpPresets(timezone, defaultInterval);
-    const preferred = fresh.find((p) => p.days === defaultInterval) ?? fresh[0];
-    setFollowUpDate(preferred ? preferred.date : today);
-  }, [open, prospect.channel, timezone, defaultInterval, today]);
 
   const close = useCallback(() => onClose(), [onClose]);
 

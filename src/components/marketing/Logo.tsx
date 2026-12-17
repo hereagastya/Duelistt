@@ -3,11 +3,6 @@ import Link from "next/link";
 
 import logo from "../../../public/logo.png";
 
-/*
-  The real mark: two blades crossed, already drawn on its own dark tile. It is
-  used at one size in two places, so it is loaded eagerly and never lazily --
-  a logo that pops in after the fold is a logo that looks broken.
-*/
 export function Logo({ size = 30 }: { size?: number }) {
   return (
     <Image
@@ -15,8 +10,8 @@ export function Logo({ size = 30 }: { size?: number }) {
       alt=""
       width={size}
       height={size}
-      priority
-      className="rounded-[9px] ring-1 ring-white/10"
+      loading="eager"
+      unoptimized
       style={{ width: size, height: size }}
     />
   );

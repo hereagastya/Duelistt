@@ -41,7 +41,7 @@ export default function RootLayout({
     // keeps React from complaining that the server could not have known it.
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${plex.variable} ${plexSerif.variable}`}
     >

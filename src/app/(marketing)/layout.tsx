@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   // The root template appends "· Duelistt"; this page already says it.
   title: { absolute: "Duelistt: the follow-up tracker for manual outreach" },
   description:
-    "A dead-simple follow-up tracker for cold calls, emails, DMs and LinkedIn. Log who you talked to, what happened, and when to follow up. Duelistt tells you exactly who is due today.",
+    "Track cold calls, emails and DMs in one daily follow-up list. Get an email with who is due and your last notes, without maintaining a CRM pipeline.",
   openGraph: {
-    title: "Duelistt: you didn't lose the deal, you forgot to call back",
+    title: "Duelistt · Know who to follow up with.",
     description:
-      "A dead-simple follow-up tracker for manual outreach. Not a CRM: no pipelines, no deal stages, no dashboard to babysit.",
+      "Track cold calls, emails and DMs in one daily follow-up list. Get an email with who is due and your last notes, without maintaining a CRM pipeline.",
     url: "https://www.duelistt.com",
     siteName: "Duelistt",
     type: "website",
@@ -18,29 +18,20 @@ export const metadata: Metadata = {
   // as a thumbnail beside the text.
   twitter: {
     card: "summary_large_image",
-    title: "Duelistt: you didn't lose the deal, you forgot to call back",
+    title: "Duelistt · Know who to follow up with.",
     description:
-      "A dead-simple follow-up tracker for manual outreach. Not a CRM: no pipelines, no deal stages, no dashboard to babysit.",
+      "Track cold calls, emails and DMs in one daily follow-up list. Get an email with who is due and your last notes, without maintaining a CRM pipeline.",
   },
 };
 
-/**
- * The landing page runs on its own palette. `night` scopes the dark tokens and
- * the browser surfaces (selection, focus ring, scrollbars) so the authed app
- * keeps its paper-and-ink theme untouched.
- *
- * `night-ground` is a single warm lift from the top and `grain` a fine noise
- * layer -- both sit behind the content (which is raised to z-10) so nothing
- * renders through the text.
- */
 export default function MarketingLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="night night-ground grain min-h-dvh text-chalk">
-      <div className="relative z-10">{children}</div>
+    <div className="min-h-dvh">
+      {children}
 
       {/*
         Scoped to this layout on purpose. The landing page is the only place
